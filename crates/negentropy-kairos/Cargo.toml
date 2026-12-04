@@ -1,0 +1,20 @@
+[package]
+name = "negentropy-kairos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+negentropy-core = { workspace = true }
+negentropy-db = { workspace = true }
+bollard = { workspace = true }
+tokio = { workspace = true }
+futures-util = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+tar = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }

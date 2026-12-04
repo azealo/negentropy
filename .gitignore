@@ -1,0 +1,21 @@
+# Build artifacts
+/target/
+/build/
+/.svelte-kit/
+/node_modules/
+/src-tauri/target/
+/src-tauri/gen/
+/src-tauri/binaries/caddy-*
+
+# Local runtime state & databases
+*.db
+*.db-shm
+*.db-wal
+/artifacts/
+/.negentropy/
+
+# Environment & IDE
+.env
+.env.*
+.direnv/
+result

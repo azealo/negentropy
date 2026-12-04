@@ -1,0 +1,148 @@
+{
+  "admin": {
+    "listen": "127.0.0.1:2019"
+  },
+  "apps": {
+    "http": {
+      "servers": {
+        "negentropy_http": {
+          "automatic_https": {
+            "disable": true
+          },
+          "listen": [
+            "0.0.0.0:8080"
+          ],
+          "routes": [
+            {
+              "handle": [
+                {
+                  "handler": "reverse_proxy",
+                  "upstreams": [
+                    {
+                      "dial": "127.0.0.1:35421"
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "path": [
+                    "/ipxe/*",
+                    "/cloud-config/*",
+                    "/healthz"
+                  ]
+                }
+              ]
+            },
+            {
+              "handle": [
+                {
+                  "handler": "rewrite",
+                  "strip_path_prefix": "/artifacts"
+                },
+                {
+                  "handler": "file_server",
+                  "root": "./.negentropy/artifacts"
+                }
+              ],
+              "match": [
+                {
+                  "path": [
+                    "/artifacts/*"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "negentropy_https": {
+          "automatic_https": {
+            "disable_redirects": true
+          },
+          "listen": [
+            "0.0.0.0:8443"
+          ],
+          "routes": [
+            {
+              "handle": [
+                {
+                  "handler": "reverse_proxy",
+                  "upstreams": [
+                    {
+                      "dial": "127.0.0.1:35421"
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "path": [
+                    "/ipxe/*",
+                    "/cloud-config/*",
+                    "/healthz"
+                  ]
+                }
+              ]
+            },
+            {
+              "handle": [
+                {
+                  "handler": "rewrite",
+                  "strip_path_prefix": "/artifacts"
+                },
+                {
+                  "handler": "file_server",
+                  "root": "./.negentropy/artifacts"
+                }
+              ],
+              "match": [
+                {
+                  "path": [
+                    "/artifacts/*"
+                  ]
+                }
+              ]
+            }
+          ],
+          "tls_connection_policies": [
+            {
+              "default_sni": "192.168.1.109"
+            }
+          ]
+        }
+      }
+    },
+    "pki": {
+      "certificate_authorities": {
+        "local": {
+          "install_trust": false
+        }
+      }
+    },
+    "tls": {
+      "automation": {
+        "policies": [
+          {
+            "issuers": [
+              {
+                "module": "internal"
+              }
+            ],
+            "subjects": [
+              "localhost",
+              "127.0.0.1",
+              "192.168.1.109"
+            ]
+          }
+        ]
+      },
+      "certificates": {
+        "automate": [
+          "localhost",
+          "127.0.0.1",
+          "192.168.1.109"
+        ]
+      }
+    }
+  }
+}
